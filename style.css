@@ -1,0 +1,319 @@
+/* =========================================================
+   Martín Fierro: La última parada — hoja de estilos única
+   Noche de tormenta en la pampa, luz de vela, papel viejo.
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+:root {
+  --negro: #15100b;        /* negro amarronado: fondo */
+  --negro-hondo: #0c0906;
+  --panel: #271c14;        /* marrón oscuro: paneles */
+  --panel-alto: #31241a;
+  --madera: #6e4c30;       /* marrón madera: bordes */
+  --madera-oscura: #4a3322;
+  --claro: #a9835a;        /* marrón claro: acentos e interacción */
+  --claro-luz: #c8a072;
+  --beige: #dccbaa;        /* beige envejecido: texto */
+  --beige-apagado: #ab9b7f;
+  --vela: rgba(214, 148, 66, 0.22);
+  --ancho: 44rem;
+}
+
+/* ---------- Tipografías ---------- */
+.cinzel-titulo, h1, h2 {
+  font-family: "Cinzel", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+.lora-texto, p, a {
+  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+/* ---------- Base y ambiente ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--negro); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--beige);
+  font-family: "Lora", serif;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(160, 100, 45, 0.17), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 110%, var(--negro-hondo), transparent 70%),
+    var(--negro);
+  overflow-x: hidden;
+}
+
+/* Lluvia: líneas diagonales casi invisibles que se desplazan muy lento */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -60%;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(104deg,
+      transparent 0 26px,
+      rgba(220, 203, 170, 0.028) 26px 27px);
+  animation: lluvia 4s linear infinite;
+}
+
+/* Grano de papel y tierra sobre todo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.cabecera, .relato, .pie { position: relative; z-index: 1; }
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  text-align: center;
+  padding: clamp(2.5rem, 7vw, 4.5rem) 1.25rem 1.5rem;
+}
+.sello {
+  margin: 0 0 0.6rem;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--beige-apagado);
+}
+h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 5.5vw, 3.2rem);
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: var(--beige);
+  text-shadow: 0 0 22px var(--vela), 0 2px 0 var(--negro-hondo);
+  animation: llama 7s ease-in-out infinite;
+}
+
+/* ---------- Panel del relato: madera y cuero ---------- */
+.relato {
+  max-width: var(--ancho);
+  margin: 0 auto 3rem;
+  padding: 0 1rem;
+}
+.relato article {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background:
+    repeating-linear-gradient(93deg, rgba(0,0,0,0.05) 0 3px, transparent 3px 11px),
+    linear-gradient(180deg, var(--panel-alto), var(--panel) 40%, #221811);
+  border: 1px solid var(--madera);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 6px var(--panel),
+    inset 0 0 0 7px var(--madera-oscura),
+    inset 0 0 70px rgba(0,0,0,0.55),
+    0 0 60px rgba(180, 115, 50, 0.08),
+    0 18px 40px rgba(0,0,0,0.6);
+}
+
+h2 {
+  margin: 0 0 1.4rem;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+  letter-spacing: 0.04em;
+  color: var(--claro-luz);
+  text-align: center;
+}
+
+.relato p { margin: 0 0 1.15rem; max-width: 66ch; }
+
+/* Capitular del primer párrafo, como en los impresos viejos */
+.relato .inicio-capitulo::first-letter {
+  float: left;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 3.4em;
+  line-height: 0.85;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--claro);
+}
+
+.dialogo { padding-left: 1rem; border-left: 2px solid var(--madera-oscura); }
+
+/* ---------- Separador de documento antiguo ---------- */
+hr.separador {
+  border: 0;
+  height: 1.6rem;
+  margin: 2rem auto;
+  max-width: 22rem;
+  text-align: center;
+  background: linear-gradient(90deg, transparent, var(--madera) 25%, var(--madera) 75%, transparent) center / 100% 1px no-repeat;
+  overflow: visible;
+}
+hr.separador::after {
+  content: "❦";
+  position: relative;
+  top: -0.15rem;
+  padding: 0 0.8rem;
+  font-size: 1.1rem;
+  color: var(--claro);
+  background: var(--panel);
+}
+
+/* ---------- Imágenes ---------- */
+.lamina { margin: 0 0 2rem; text-align: center; }
+.lamina img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--madera);
+  outline: 4px solid var(--panel);
+  outline-offset: -6px;
+  filter: sepia(0.35) brightness(0.82) contrast(1.05);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+.lamina.retrato img { max-height: 34rem; width: auto; }
+.lamina figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--beige-apagado);
+}
+
+/* ---------- Decisiones ---------- */
+.decisiones {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+a.opcion {
+  display: block;
+  padding: 1rem 1.25rem;
+  color: var(--beige);
+  text-decoration: none;
+  background: linear-gradient(180deg, #3a2a1d, #2b1f15);
+  border: 1px solid var(--madera);
+  border-radius: 2px;
+  transition: border-color .4s ease, box-shadow .4s ease, color .4s ease, transform .4s ease;
+}
+a.opcion strong {
+  display: block;
+  font-weight: 600;
+  color: var(--claro-luz);
+}
+a.opcion span { font-size: 0.95rem; color: var(--beige-apagado); }
+a.opcion:hover, a.opcion:focus-visible {
+  border-color: var(--claro);
+  color: var(--beige);
+  transform: translateX(4px);
+  animation: vela 2.4s ease-in-out infinite;
+}
+
+/* Navegación secundaria: volver, empezar de nuevo */
+.navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--madera-oscura);
+}
+a, .navegacion a { color: var(--claro); transition: color .3s ease, text-shadow .3s ease; }
+a:hover { color: var(--claro-luz); text-shadow: 0 0 10px var(--vela); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--claro-luz); outline-offset: 3px; }
+
+/* ---------- Variaciones según el camino recorrido ---------- */
+.variante { display: none; }
+body[data-camino="escondite"] .v-escondite,
+body[data-camino="huida"] .v-huida { display: block; }
+
+.rastro {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--beige-apagado);
+  text-align: center;
+}
+
+/* ---------- Pie y música ---------- */
+.pie {
+  text-align: center;
+  padding: 0 1rem 5rem;
+  font-size: 0.9rem;
+  color: var(--beige-apagado);
+}
+.pie p { margin: 0.3rem 0; }
+
+#musica {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  padding: 0.55rem 1rem;
+  font: 500 0.9rem "Lora", serif;
+  color: var(--beige);
+  background: rgba(39, 28, 20, 0.92);
+  border: 1px solid var(--madera);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+#musica:hover { border-color: var(--claro); box-shadow: 0 0 16px var(--vela); }
+#musica[aria-pressed="true"] { color: var(--claro-luz); }
+
+/* El reproductor existe pero no se ve: solo sonido */
+#yt-audio {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ---------- Créditos ---------- */
+.bloque { margin-bottom: 2.2rem; }
+.bloque h2 { text-align: left; font-size: 1.3rem; }
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.2rem; margin: 0; }
+.ficha dt { color: var(--claro); font-weight: 600; }
+.ficha dd { margin: 0; }
+.pendiente {
+  display: inline-block;
+  padding: 0 0.4rem;
+  font-style: italic;
+  color: var(--claro-luz);
+  border: 1px dashed var(--claro);
+  background: rgba(169, 131, 90, 0.08);
+}
+.fuente { padding: 1rem 1.2rem; margin-bottom: 1rem; border: 1px solid var(--madera-oscura); background: rgba(0,0,0,0.18); }
+.fuente h3 { margin: 0 0 0.5rem; font-family: "Cinzel", serif; font-size: 1.05rem; color: var(--beige); }
+.fuente p { margin: 0 0 0.4rem; font-size: 0.97rem; }
+@media (max-width: 34rem) { .ficha { grid-template-columns: 1fr; } .ficha dd { margin-bottom: 0.5rem; } }
+
+/* ---------- Aparición gradual del texto ---------- */
+.relato article > * { animation: aparecer 1.3s ease both; }
+.relato article > *:nth-child(2) { animation-delay: .15s; }
+.relato article > *:nth-child(3) { animation-delay: .3s; }
+.relato article > *:nth-child(4) { animation-delay: .45s; }
+.relato article > *:nth-child(5) { animation-delay: .6s; }
+.relato article > *:nth-child(n+6) { animation-delay: .75s; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes lluvia { to { transform: translate(-60px, 160px); } }
+@keyframes llama {
+  0%, 100% { text-shadow: 0 0 22px var(--vela), 0 2px 0 var(--negro-hondo); }
+  50% { text-shadow: 0 0 30px rgba(214,148,66,0.3), 0 2px 0 var(--negro-hondo); }
+}
+@keyframes vela {
+  0%, 100% { box-shadow: 0 0 14px var(--vela), inset 0 0 12px rgba(214,148,66,0.08); }
+  45% { box-shadow: 0 0 22px rgba(214,148,66,0.3), inset 0 0 16px rgba(214,148,66,0.12); }
+  60% { box-shadow: 0 0 12px var(--vela), inset 0 0 10px rgba(214,148,66,0.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
