@@ -42,7 +42,7 @@
 
   function pintar(sonando) {
     boton.setAttribute("aria-pressed", sonando ? "true" : "false");
-    boton.textContent = sonando ? "Silenciar la guitarra" : "Escuchar la guitarra";
+    boton.textContent = sonando ? "Sonido off" : "Sonido on";
   }
   pintar(false);
 
